@@ -1,6 +1,11 @@
-"""Split documents into retrieval chunks."""
+from langchain_text_splitters import RecursiveCharacterTextSplitter
 
+def chunk_documents(documents):
+    splitter = RecursiveCharacterTextSplitter(
+        chunk_size=1000,
+        chunk_overlap=200
+    )
 
-def chunk_documents(documents: list) -> list:
-    """Split documents into overlapping chunks."""
-    raise NotImplementedError
+    chunks = splitter.split_document(documents)
+
+    return chunks
