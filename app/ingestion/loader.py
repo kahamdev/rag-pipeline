@@ -1,8 +1,6 @@
-"""Load source documents from disk."""
+from langchain_community.document_loaders import PyPDFloader
 
-from pathlib import Path
-
-
-def load_documents(source_dir: Path) -> list:
-    """Load documents from the given directory."""
-    raise NotImplementedError
+def load_pdf(file_path:str):
+     loader = PyPDFloader(file_path)
+     documents = loader.load()
+     return documents
