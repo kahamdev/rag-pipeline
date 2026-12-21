@@ -1,6 +1,4 @@
-"""Tool for searching the indexed document corpus."""
+from app.retrieval.retriever import search_documents
 
-
-def document_search(query: str) -> list:
-    """Search indexed documents and return matching chunks."""
-    raise NotImplementedError
+def document_search(query: str, k: int = 8) -> list[dict]:
+    return search_documents(query, k=k)

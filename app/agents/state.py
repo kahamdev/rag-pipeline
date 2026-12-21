@@ -1,11 +1,13 @@
-"""Shared graph state for the RAG agent."""
+from typing import TypedDict, Literal
 
-from typing import TypedDict
-
-
-class AgentState(TypedDict):
-    """State passed between graph nodes."""
-
-    query: str
-    documents: list
+class AgentState(TypedDict, total=False):
+    question: str
+    search_query: str
+    source_choice: Literal["documents", "web", "both"]
+    documents: list[dict]
+    relevance: str
+    retry_count: int
     answer: str
+    citations: list[dict]
+    quality: dict
+    error: str
